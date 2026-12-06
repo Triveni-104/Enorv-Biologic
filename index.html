@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENORV Biologics — Nature. Science. Innovation.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      /* Colors adjusted to match the deep teal from the reference image */
+      --teal-950: #041a17;
+      --teal-900: #09443c;
+      /* Matches the deep teal */
+      --teal-800: #0c574c;
+      --teal-700: #117567;
+      --mint-300: #A9D6BA;
+      --mint-200: #CDE3D5;
+      --accent-500: #4A9A6E;
+      --accent-400: #66B386;
+      --cream-100: #F0EBE0;
+      --cream-50: #F8F6F0;
+      --white: #FFFFFF;
+      --ink: #0A2420;
+      --ink-soft: #3E5850;
+      --max: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      color: var(--ink);
+      background: var(--cream-50);
+      overflow-x: clip;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ---------- Typography ---------- */
+    h1,
+    h2,
+    h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 450;
+      line-height: 1.1;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 20px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent-500);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-500);
+      display: inline-block;
+    }
+
+    ::selection {
+      background: var(--accent-500);
+      color: var(--white);
+    }
+
+    /* ---------- Animations ---------- */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .scale-in {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scale-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ---------- Utility bar ---------- */
+    .utility-bar {
+      background: var(--teal-950);
+      color: var(--mint-200);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .04em;
+      padding: 10px 0;
+    }
+
+    .utility-bar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .utility-bar a:hover {
+      color: var(--accent-400);
+    }
+
+    /* ---------- Nav ---------- */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(10, 36, 32, 0.08);
+      transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    header.nav.scrolled {
+      background: rgba(248, 246, 240, 0.98);
+      box-shadow: 0 10px 30px -12px rgba(4, 26, 23, 0.14);
+      border-bottom-color: rgba(10, 36, 32, 0.12);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 80px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(9, 68, 60, 0.18);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--teal-950);
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-toggle:hover {
+      background: var(--white);
+      border-color: var(--teal-900);
+    }
+
+    .nav-toggle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-toggle .icon-close {
+      display: none;
+    }
+
+    header.nav.open .nav-toggle .icon-menu {
+      display: none;
+    }
+
+    header.nav.open .nav-toggle .icon-close {
+      display: block;
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid rgba(10, 36, 32, 0.08);
+      background: rgba(248, 246, 240, 0.98);
+      padding: 16px 32px 24px;
+    }
+
+    header.nav.open .mobile-menu {
+      display: block;
+    }
+
+    .mobile-menu nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu a {
+      padding: 12px 4px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--teal-950);
+      border-bottom: 1px solid rgba(10, 36, 32, 0.06);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a.active {
+      color: var(--teal-700);
+      padding-left: 8px;
+    }
+
+    .mobile-menu .mobile-cta {
+      margin-top: 16px;
+      border-bottom: none;
+      padding: 14px 26px;
+      justify-content: center;
+      width: 100%;
+      color: var(--cream-50);
+    }
+
+    .mobile-menu .mobile-cta:hover {
+      padding-left: 26px;
+      color: var(--cream-50);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.02);
+    }
+
+    .logo svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-text .name {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 21px;
+      letter-spacing: .03em;
+      color: var(--teal-950);
+    }
+
+    .logo-text .sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: .25em;
+      color: var(--accent-500);
+      margin-top: 3px;
+    }
+
+    nav.links {
+      display: flex;
+      gap: 40px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav.links a {
+      position: relative;
+      padding: 6px 0;
+      color: var(--teal-950);
+      transition: color 0.3s ease;
+    }
+
+    nav.links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent-500);
+      transition: width .3s ease;
+    }
+
+    nav.links a:hover,
+    nav.links a.active {
+      color: var(--teal-700);
+    }
+
+    nav.links a:hover::after,
+    nav.links a.active::after {
+      width: 100%;
+    }
+
+    .cta-btn {
+      background: var(--teal-900);
+      color: var(--cream-50);
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .03em;
+      transition: all .3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(9, 68, 60, 0.2);
+    }
+
+    .cta-btn:hover {
+      background: var(--teal-700);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(9, 68, 60, 0.3);
+    }
+
+    .cta-btn.ghost {
+      background: transparent;
+      color: var(--teal-900);
+      border: 1px solid var(--teal-900);
+      box-shadow: none;
+    }
+
+    .cta-btn.ghost:hover {
+      background: var(--teal-900);
+      color: var(--cream-50);
+    }
+
+    .cta-btn.ghost-light {
+      background: transparent;
+      color: var(--cream-50);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: none;
+    }
+
+    .cta-btn.ghost-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background: var(--teal-900);
+      background: radial-gradient(circle at 80% 20%, var(--teal-800) 0%, var(--teal-900) 50%, var(--teal-950) 100%);
+      color: var(--cream-50);
+      overflow: hidden;
+      padding: 120px 0 100px;
+    }
+
+    .cell-field {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: .4;
+    }
+
+    .cell {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(169, 214, 186, 0.25);
+      filter: blur(.5px);
+    }
+
+    .cell.fill {
+      background: radial-gradient(circle at 35% 30%, rgba(102, 179, 134, 0.3), rgba(102, 179, 134, 0) 70%);
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(20px, -25px) scale(1.05);
+      }
+
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 450;
+      letter-spacing: -.01em;
+      margin: 16px 0 28px;
+      max-width: 14ch;
+      line-height: 1.05;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--mint-300);
+      font-weight: 300;
+    }
+
+    .hero p.lede {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--mint-200);
+      max-width: 44ch;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 500px;
+      width: 100%;
+    }
+
+    .cluster-img {
+      position: absolute;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cluster-img:hover {
+      transform: translateY(-10px) scale(1.02);
+      z-index: 10 !important;
+    }
+
+    .cluster-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .duo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(9, 68, 60, 0.22), rgba(9, 68, 60, 0.06) 50%, rgba(9, 68, 60, 0.28));
+      mix-blend-mode: multiply;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .cluster-img:hover::after {
+      opacity: 0;
+    }
+
+    .duo img {
+      filter: saturate(.92) contrast(1.04);
+      transition: filter 0.4s ease;
+    }
+
+    .cluster-img:hover img {
+      filter: saturate(1.04) contrast(1);
+    }
+
+    .c1 {
+      width: 330px;
+      height: 238px;
+      top: 18px;
+      left: 0;
+      z-index: 2;
+    }
+
+    .c1 img {
+      object-position: center 20%;
+    }
+
+    .c2 {
+      width: 216px;
+      height: 216px;
+      bottom: 14px;
+      left: 74px;
+      z-index: 4;
+      border-radius: 50%;
+    }
+
+    .c2 img {
+      object-position: center 72%;
+    }
+
+    .c3 {
+      width: 196px;
+      height: 288px;
+      top: 108px;
+      right: 0;
+      z-index: 3;
+    }
+
+    .c3 img {
+      object-position: center;
+    }
+
+    .hero-tag {
+      position: absolute;
+      z-index: 5;
+      background: rgba(248, 246, 240, 0.95);
+      color: var(--teal-950);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: .05em;
+      top: 26px;
+      right: 8px;
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .marquee-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 90px;
+      padding-top: 40px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 30px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .marquee-item {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .marquee-item .num {
+      font-family: 'Fraunces', serif;
+      font-size: 42px;
+      color: var(--mint-300);
+      line-height: 1;
+    }
+
+    .marquee-item .lab {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mint-200);
+      margin-top: 8px;
+    }
+
+    /* ---------- Section shared ---------- */
+    section {
+      padding: 120px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 70px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(32px, 3.8vw, 48px);
+      margin-top: 16px;
+      letter-spacing: -.01em;
+      color: var(--teal-950);
+    }
+
+    .section-head p {
+      font-size: 17.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin-top: 20px;
+      font-weight: 300;
+    }
+
+    /* ---------- Three pillars ---------- */
+    .pillars {
+      background: var(--cream-100);
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .pillar-card {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(9, 68, 60, 0.08);
+      transition: all .4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px -15px rgba(9, 68, 60, 0.15);
+    }
+
+    .pillar-photo {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--teal-950);
+    }
+
+    .pillar-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: saturate(.92);
+    }
+
+    .pillar-card:hover .pillar-photo img {
+      transform: scale(1.08);
+      filter: saturate(1.05);
+    }
+
+    .pillar-photo.pillar-photo-contain img.pillar-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(22px) saturate(1.1) brightness(0.85);
+      transform: scale(1.25);
+    }
+
+    .pillar-photo.pillar-photo-contain img.pillar-fg {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    }
+
+    .pillar-card:hover .pillar-photo-contain img.pillar-fg {
+      transform: scale(1.06);
+    }
+
+    .pillar-card:hover .pillar-photo-contain img.pillar-bg {
+      transform: scale(1.3);
+    }
+
+    .pillar-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(9, 68, 60, 0.0) 0%, rgba(9, 68, 60, 0.55) 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    .pillar-card:hover .pillar-photo::after {
+      opacity: 0.8;
+    }
+
+    .pillar-index {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 3;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--white);
+      background: rgba(9, 68, 60, 0.6);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: .08em;
+    }
+
+    .pillar-body {
+      padding: 32px 28px 36px;
+    }
+
+    .pillar-body h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: var(--teal-950);
+    }
+
+    .pillar-body p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      font-weight: 300;
+    }
+
+    /* ---------- About / mission split ---------- */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .split .art {
+      position: relative;
+      aspect-ratio: 1/1;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--teal-800), var(--teal-950));
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(9, 68, 60, 0.2);
+    }
+
+    .split .art svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: pulse 8s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+
+      100% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    .split .kicker {
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .split h2 {
+      font-size: clamp(30px, 3.5vw, 42px);
+      margin-bottom: 24px;
+      color: var(--teal-950);
+    }
+
+    .split p {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 48px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat-row div .n {
+      font-family: 'Fraunces', serif;
+      font-size: 36px;
+      color: var(--teal-900);
+      line-height: 1;
+    }
+
+    .stat-row div .l {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* ---------- Mission quote ---------- */
+    .mission {
+      background: var(--teal-900);
+      background: radial-gradient(circle at center, var(--teal-800) 0%, var(--teal-950) 100%);
+      color: var(--cream-50);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 140px 0;
+    }
+
+    .mission .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .mission blockquote {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(26px, 3.8vw, 48px);
+      line-height: 1.4;
+      max-width: 900px;
+      margin: 32px auto 0;
+      color: var(--mint-200);
+    }
+
+    .mission .eyebrow {
+      justify-content: center;
+      color: var(--mint-300);
+    }
+
+    .mission .eyebrow::before {
+      background: var(--mint-300);
+    }
+
+    /* ---------- Solutions ---------- */
+    .solutions {
+      background: var(--cream-50);
+    }
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .sol-card {
+      border: 1px solid rgba(9, 68, 60, 0.12);
+      border-radius: 24px;
+      padding: 40px 32px;
+      background: var(--white);
+      transition: all .3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sol-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent-500);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .sol-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(9, 68, 60, 0.08);
+      border-color: transparent;
+    }
+
+    .sol-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .sol-tag {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--teal-900);
+      background: var(--mint-200);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .sol-card h3 {
+      font-size: 26px;
+      color: var(--teal-950);
+      margin-bottom: 14px;
+    }
+
+    .sol-card p {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .soon {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--accent-500);
+      letter-spacing: .08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .soon::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--accent-500);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% {
+        box-shadow: 0 0 0 0 rgba(74, 154, 110, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 6px rgba(74, 154, 110, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(74, 154, 110, 0);
+      }
+    }
+
+    /* ---------- Careers CTA ---------- */
+    .careers {
+      background: linear-gradient(135deg, var(--teal-900), var(--teal-800));
+      color: var(--cream-50);
+      border-radius: 32px;
+      padding: 70px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(9, 68, 60, 0.25);
+    }
+
+    .careers::after {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -50%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(169, 214, 186, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .careers>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .careers h2 {
+      font-size: clamp(30px, 3.5vw, 40px);
+      max-width: 14ch;
+      color: var(--cream-50);
+      line-height: 1.1;
+    }
+
+    .careers p {
+      color: var(--mint-200);
+      margin-top: 16px;
+      max-width: 44ch;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ---------- Contact Split Card ---------- */
+    .careers-section {
+      padding: 120px 0 40px;
+    }
+
+    .contact-section {
+      padding: 40px 0 120px;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--teal-950);
+      box-shadow: 0 28px 60px -15px rgba(4, 26, 23, 0.28);
+      border: 1px solid rgba(9, 68, 60, 0.14);
+    }
+
+    .contact-form-panel {
+      background: linear-gradient(155deg, var(--teal-950) 0%, var(--teal-900) 100%);
+      color: var(--cream-50);
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--mint-300);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .contact-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1.5px;
+      background: var(--mint-300);
+      display: inline-block;
+    }
+
+    .contact-form-panel h2 {
+      font-size: clamp(30px, 3.4vw, 42px);
+      color: var(--white);
+      margin-bottom: 14px;
+      letter-spacing: -.01em;
+    }
+
+    .contact-form-panel .contact-intro {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--mint-200);
+      font-weight: 300;
+      margin-bottom: 24px;
+      max-width: 48ch;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+      color: var(--mint-200);
+    }
+
+    .contact-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .contact-meta-item:hover {
+      color: var(--white);
+    }
+
+    .contact-meta-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--mint-300);
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-field label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--cream-50);
+      letter-spacing: .02em;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(169, 214, 186, 0.22);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 112px;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(205, 227, 213, 0.55);
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--mint-300);
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .contact-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .contact-submit-btn {
+      background: var(--mint-300);
+      color: var(--teal-950);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .contact-submit-btn:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .contact-status {
+      font-size: 13px;
+      color: var(--mint-300);
+      min-height: 18px;
+    }
+
+    .contact-map-panel {
+      position: relative;
+      min-height: 560px;
+      background: #e5ece8;
+    }
+
+    .contact-map-panel iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      border: 0;
+      display: block;
+    }
+
+    .map-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--teal-950);
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(4, 26, 23, 0.22);
+      border: 1px solid rgba(9, 68, 60, 0.1);
+      max-width: 310px;
+      backdrop-filter: blur(8px);
+    }
+
+    .map-badge strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--teal-950);
+      margin-bottom: 4px;
+    }
+
+    .map-badge span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .map-badge a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal-900);
+      background: var(--mint-200);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .map-badge a:hover {
+      background: var(--mint-300);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--teal-950);
+      color: var(--mint-200);
+      padding: 80px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-grid h4 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mint-300);
+      margin-bottom: 20px;
+    }
+
+    .footer-grid a,
+    .footer-grid p {
+      display: block;
+      font-size: 14.5px;
+      color: var(--mint-200);
+      margin-bottom: 12px;
+      opacity: .8;
+      transition: opacity 0.3s ease, color 0.3s ease;
+    }
+
+    .footer-grid a:hover {
+      color: var(--white);
+      opacity: 1;
+    }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 30px;
+      font-size: 13px;
+      color: rgba(205, 227, 213, 0.5);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    @media (max-width:960px) {
+
+      nav.links,
+      .utility-bar {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .hero-grid,
+      .split {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .hero {
+        padding: 100px 0 80px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        max-width: 100%;
+      }
+
+      .hero-visual {
+        height: 460px;
+        max-width: 540px;
+        margin: 20px auto 0;
+      }
+
+      .c1 {
+        width: 310px;
+        height: 224px;
+        top: 12px;
+        left: 0;
+      }
+
+      .c2 {
+        width: 200px;
+        height: 200px;
+        bottom: 12px;
+        left: 64px;
+      }
+
+      .c3 {
+        width: 184px;
+        height: 270px;
+        top: 96px;
+        right: 0;
+      }
+
+      .hero-tag {
+        top: 20px;
+        right: 6px;
+      }
+
+      .pillar-grid,
+      .solutions-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .careers {
+        padding: 50px 36px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form-panel {
+        padding: 40px 28px;
+      }
+
+      .contact-map-panel,
+      .contact-map-panel iframe {
+        min-height: 400px;
+      }
+    }
+
+    @media (max-width:600px) {
+      .nav-actions .cta-btn {
+        display: none;
+      }
+
+      .mobile-menu {
+        padding: 16px 24px 24px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-row {
+        gap: 30px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form-panel {
+        padding: 32px 22px;
+      }
+
+      .map-badge {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+      }
+
+      .hero-visual {
+        height: 360px;
+        max-width: 360px;
+      }
+
+      .c1 {
+        width: 215px;
+        height: 155px;
+        top: 10px;
+        left: 0;
+      }
+
+      .c2 {
+        width: 148px;
+        height: 148px;
+        bottom: 10px;
+        left: 32px;
+      }
+
+      .c3 {
+        width: 136px;
+        height: 200px;
+        top: 72px;
+        right: 0;
+      }
+
+      .hero-tag {
+        top: 12px;
+        right: 0;
+        font-size: 10px;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="utility-bar">
+    <div class="wrap">
+      <span>Rooted in science. Inspired by nature.</span>
+      <a href="mailto:enorvbiologics@gmail.com">enorvbiologics@gmail.com</a>
+    </div>
+  </div>
+
+  <header class="nav" id="siteNav">
+    <div class="wrap nav-inner">
+      <a href="#" class="logo" aria-label="ENORV Biologics Home">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" stroke="#09443c" stroke-width="1.6" />
+          <circle cx="20" cy="12" r="6" fill="#09443c" />
+          <circle cx="12.5" cy="24" r="5" fill="#4A9A6E" />
+          <circle cx="27.5" cy="24" r="5" fill="#117567" />
+        </svg>
+        <div class="logo-text">
+          <span class="name">ENORV</span>
+          <span class="sub">BIOLOGICS</span>
+        </div>
+      </a>
+      <nav class="links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#mission">Research</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="mailto:enorvbiologics@gmail.com" class="cta-btn">Get in Touch</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <nav aria-label="Mobile navigation">
+        <a href="#about">About</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#mission">Research</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:enorvbiologics@gmail.com" class="cta-btn mobile-cta">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="cell-field" id="cellField"></div>
+    <div class="wrap hero-grid">
+      <div class="fade-up">
+        <span class="eyebrow" style="color: var(--mint-300);">Enorv Biologics Pvt Ltd</span>
+        <h1>Cultivating life<br>at the <em>cellular</em><br>level.</h1>
+        <p class="lede">We develop biologic-based solutions that improve the health and productivity of aquatic
+          ecosystems, poultry, and human wellbeing — one living culture at a time.</p>
+        <div class="hero-ctas">
+          <a href="#solutions" class="cta-btn">
+            Explore Solutions
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#about" class="cta-btn ghost-light">Our Story ↓</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-up delay-1">
+        <div class="cluster-img duo c1"><img src="family.png" alt="Human wellness"></div>
+        <div class="cluster-img duo c2"><img src="chicken.png" alt="Poultry health"></div>
+        <div class="cluster-img duo c3"><img src="shrimp.webp" alt="Aquaculture"></div>
+      </div>
+    </div>
+
+    <div class="wrap marquee-bar fade-up delay-2">
+      <div class="marquee-item">
+        <div class="num">15+</div>
+        <div class="lab">Years of Research</div>
+      </div>
+      <div class="marquee-item">
+        <div class="num">200+</div>
+        <div class="lab">Partners Worldwide</div>
+      </div>
+      <div class="marquee-item">
+        <div class="num">50+</div>
+        <div class="lab">Products in Development</div>
+      </div>
+      <div class="marquee-item">
+        <div class="num">03</div>
+        <div class="lab">Industries Served</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars" id="solutions-preview">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="eyebrow">What we offer</span>
+        <h2>Three industries. One mission.</h2>
+        <p>Every formulation begins in the same place — a living culture, studied and refined — before it's shaped for
+          water, for feed, or for people.</p>
+      </div>
+      <div class="pillar-grid">
+        <div class="pillar-card fade-up delay-1">
+          <div class="pillar-photo pillar-photo-contain">
+            <span class="pillar-index">01 — Aquaculture</span>
+            <img class="pillar-bg" src="shrimp.webp" alt="" aria-hidden="true">
+            <img class="pillar-fg" src="shrimp.webp" alt="Aquaculture biologics">
+          </div>
+          <div class="pillar-body">
+            <h3>Aquaculture</h3>
+            <p>Biological innovations that strengthen aquatic ecosystems, reduce reliance on chemical inputs, and
+              support healthier yields from hatchery to harvest.</p>
+          </div>
+        </div>
+        <div class="pillar-card fade-up delay-2">
+          <div class="pillar-photo">
+            <span class="pillar-index">02 — Poultry</span>
+            <img src="chicken.png" alt="Poultry biologics" style="object-position: center 75%;">
+          </div>
+          <div class="pillar-body">
+            <h3>Poultry</h3>
+            <p>Natural, fermentation-based solutions built to improve gut health, resilience, and productivity across
+              the flock — without synthetic shortcuts.</p>
+          </div>
+        </div>
+        <div class="pillar-card fade-up delay-3">
+          <div class="pillar-photo">
+            <span class="pillar-index">03 — Human Wellness</span>
+            <img src="family.png" alt="Human wellness biologics" style="object-position: center 22%;">
+          </div>
+          <div class="pillar-body">
+            <h3>Human Wellness</h3>
+            <p>Science-driven probiotic formulations designed for everyday resilience — supporting a healthier, more
+              vibrant life at every stage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <div class="art scale-in">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g1" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#4A9A6E" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#4A9A6E" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="400" fill="url(#g1)" />
+          <g stroke="#A9D6BA" stroke-width="1" fill="none" opacity="0.6">
+            <circle cx="140" cy="140" r="65" />
+            <circle cx="260" cy="210" r="95" />
+            <circle cx="150" cy="290" r="45" />
+            <circle cx="300" cy="90" r="28" />
+          </g>
+          <g fill="#A9D6BA">
+            <circle cx="140" cy="140" r="6" />
+            <circle cx="260" cy="210" r="8" />
+            <circle cx="150" cy="290" r="5" />
+            <circle cx="300" cy="90" r="4" />
+            <circle cx="205" cy="175" r="4" />
+          </g>
+          <g stroke="#A9D6BA" stroke-width="1" opacity="0.7">
+            <line x1="140" y1="140" x2="260" y2="210" />
+            <line x1="260" y1="210" x2="150" y2="290" />
+            <line x1="140" y1="140" x2="300" y2="90" />
+            <line x1="260" y1="210" x2="205" y2="175" />
+          </g>
+        </svg>
+      </div>
+      <div class="fade-up delay-1">
+        <span class="eyebrow kicker"><strong>Who we are</strong></span>
+        <h2>A biotechnology company rooted in science, inspired by nature.</h2>
+        <p>ENORV BIOLOGICS PVT LTD is a pioneering biotechnology company dedicated to developing biologic-based
+          solutions that improve the health and productivity of aquatic ecosystems, poultry, and human wellbeing.</p>
+        <p>We believe the future of health lies in harnessing the power of living organisms — not replacing biology, but
+          working with it.</p>
+        <div class="stat-row">
+          <div>
+            <div class="n">15+</div>
+            <div class="l">Years research</div>
+          </div>
+          <div>
+            <div class="n">200+</div>
+            <div class="l">Global partners</div>
+          </div>
+          <div>
+            <div class="n">50+</div>
+            <div class="l">In development</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission" id="mission">
+    <div class="wrap fade-up">
+      <span class="eyebrow">Research · Innovation · Impact</span>
+      <blockquote>"To produce biologic-based products for aquaculture, poultry applications, and human wellness —
+        creating healthier living through the power of science and nature."</blockquote>
+    </div>
+  </section>
+
+  <section id="solutions" class="solutions">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="eyebrow">In the pipeline</span>
+        <h2>Solutions taking shape.</h2>
+        <p>Each formulation is currently in active development. Full specifications and availability will be announced
+          as they're ready.</p>
+      </div>
+      <div class="solutions-grid">
+        <div class="sol-card fade-up delay-1">
+          <span class="sol-tag">Human Wellness</span>
+          <h3>Aqua</h3>
+          <p>A probiotic formulation for human wellness, engineered for everyday resilience. Full details .
+          </p>
+          <span class="soon"></span>
+        </div>
+        <div class="sol-card fade-up delay-2">
+          <span class="sol-tag">Poultry</span>
+          <h3>Poultry Range</h3>
+          <p>Natural, fermentation-based solutions built for poultry health and productivity across the flock.</p>
+          <span class="soon"></span>
+        </div>
+        <div class="sol-card fade-up delay-3">
+          <span class="sol-tag">Aquaculture</span>
+          <h3>Aquaculture Range</h3>
+          <p>Biological innovations designed to support healthier, more resilient aquatic ecosystems.</p>
+          <span class="soon"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="careers-section">
+    <div class="wrap">
+      <div class="careers scale-in">
+        <div>
+          <span class="eyebrow" style="color:var(--mint-300);">We're growing</span>
+          <h2>Let's build healthier futures together.</h2>
+          <p>Career opportunities are . We're looking for passionate scientists, researchers, and innovators
+            to join our mission.</p>
+        </div>
+        <a href="mailto:enorvbiologics@gmail.com?subject=Career%20Enquiry" class="cta-btn ghost-light">Express
+          Interest</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="wrap">
+      <div class="contact-card fade-up">
+        <div class="contact-form-panel">
+          <span class="contact-eyebrow">Get in touch</span>
+          <h2>Connect with our team</h2>
+          <p class="contact-intro">Whether you're exploring biological solutions for aquaculture, poultry, or human
+            wellness, or have research and partnership inquiries, we look forward to hearing from you.</p>
+          <div class="contact-meta">
+            <a href="tel:9492922500" class="contact-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>9492922500</span>
+            </a>
+            <a href="mailto:enorvbiologics@gmail.com" class="contact-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>enorvbiologics@gmail.com</span>
+            </a>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contactName">Your Name</label>
+                <input type="text" id="contactName" name="name" placeholder="Your full name" required>
+              </div>
+              <div class="form-field">
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" name="email" placeholder="you@company.com" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="contactSubject">Subject</label>
+              <input type="text" id="contactSubject" name="subject" placeholder="Enter subject (optional)">
+            </div>
+            <div class="form-field">
+              <label for="contactMessage">Your Message</label>
+              <textarea id="contactMessage" name="message"
+                placeholder="Tell us about your inquiry or research requirements..." required></textarea>
+            </div>
+            <div class="contact-submit-row">
+              <button type="submit" class="contact-submit-btn">
+                Send Message
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+              <span class="contact-status" id="contactStatus" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+        <div class="contact-map-panel">
+          <iframe title="ENORV Biologics Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Medical%20Devices%20Park,%20Sultanpur,%20Patancheru,%20Hyderabad,%20Telangana%20502319&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+          <div class="map-badge">
+            <strong>ENORV Biologics Pvt Ltd</strong>
+            <span>Plot No. M 42/1, Medical Devices Park, Sultanpur, Near Patancheru, Hyderabad, Telangana,
+              502319.</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Plot+No.+M+42%2F1,+Medical+Devices+Park,+Sultanpur,+Patancheru,+Hyderabad,+Telangana+502319"
+              target="_blank" rel="noopener noreferrer">
+              Open in Maps ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid fade-up">
+        <div>
+          <div class="logo" style="margin-bottom:18px;">
+            <svg viewBox="0 0 40 40" fill="none" style="width:34px;height:34px;">
+              <circle cx="20" cy="20" r="19" stroke="#A9D6BA" stroke-width="1.6" />
+              <circle cx="20" cy="12" r="6" fill="#A9D6BA" />
+              <circle cx="12.5" cy="24" r="5" fill="#4A9A6E" />
+              <circle cx="27.5" cy="24" r="5" fill="#66B386" />
+            </svg>
+            <div class="logo-text">
+              <span class="name" style="color:#F8F6F0;">ENORV</span>
+              <span class="sub" style="color:var(--mint-300)">BIOLOGICS</span>
+            </div>
+          </div>
+          <p style="max-width:34ch;">Science. Nature. Innovation. Biological solutions for aquaculture, poultry and
+            human wellness.</p>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="#about">About</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#mission">Research</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="mailto:enorvbiologics@gmail.com">enorvbiologics@gmail.com</a>
+          <a href="tel:9492922500" style="margin-top: 12px; margin-bottom: 4px;">Phone — 9492922500</a>
+          <p style="margin-top: 12px; line-height: 1.6;">Plot No. M 42/1, Medical Devices Park,<br>Sultanpur, Near
+            Patancheru,<br>Hyderabad, Telangana, 502319.</p>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <a href="mailto:enorvbiologics@gmail.com?subject=Career%20Enquiry" class="cta-btn ghost-light"
+            style="display:inline-block;">Express Interest</a>
+        </div>
+      </div>
+      <div class="foot-bottom fade-up delay-1">
+        <span>© 2026 ENORV BIOLOGICS PVT LTD. All rights reserved.</span>
+        <span>Hyderabad, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // signature ambient cell field in hero
+    const field = document.getElementById('cellField');
+    const count = 18;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      const size = 20 + Math.random() * 150;
+      const isFill = Math.random() > 0.5;
+      el.className = 'cell' + (isFill ? ' fill' : '');
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.left = Math.random() * 100 + '%';
+      el.style.top = Math.random() * 100 + '%';
+      el.style.animation = `drift ${10 + Math.random() * 12}s ease-in-out infinite`;
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      field.appendChild(el);
+    }
+
+    // Intersection Observer for Scroll Animations
+    document.addEventListener("DOMContentLoaded", function () {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.fade-up, .scale-in').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Sticky Navbar: mobile menu toggle, scroll shadow, and active section state
+      const siteNav = document.getElementById('siteNav');
+      const navToggle = document.getElementById('navToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const navLinks = document.querySelectorAll('header.nav nav a[href^="#"]');
+      const trackedSections = ['about', 'mission', 'solutions', 'contact']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      function setMenuOpen(isOpen) {
+        siteNav.classList.toggle('open', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', () => {
+          setMenuOpen(!siteNav.classList.contains('open'));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (siteNav.classList.contains('open') && !siteNav.contains(e.target)) {
+            setMenuOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && siteNav.classList.contains('open')) {
+            setMenuOpen(false);
+            navToggle.focus();
+          }
+        });
+      }
+
+      function updateNavOnScroll() {
+        siteNav.classList.toggle('scrolled', window.scrollY > 12);
+
+        const scrollPos = window.scrollY + 120;
+        let currentId = '';
+        trackedSections.forEach(sec => {
+          if (scrollPos >= sec.offsetTop) {
+            currentId = sec.id;
+          }
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40 && trackedSections.length) {
+          currentId = trackedSections[trackedSections.length - 1].id;
+        }
+
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 960) setMenuOpen(false);
+      });
+      updateNavOnScroll();
+
+      // Contact form mailto submission
+      const contactForm = document.getElementById('contactForm');
+      const contactStatus = document.getElementById('contactStatus');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('contactName').value.trim();
+          const email = document.getElementById('contactEmail').value.trim();
+          const subject = document.getElementById('contactSubject').value.trim() || 'Website Inquiry from ' + name;
+          const message = document.getElementById('contactMessage').value.trim();
+          const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+          window.location.href = `mailto:enorvbiologics@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          if (contactStatus) {
+            contactStatus.textContent = 'Opening your email app to send your message...';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
